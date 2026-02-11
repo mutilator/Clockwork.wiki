@@ -1,42 +1,59 @@
 # Holiday Countdown
 
-Calculates the number of days until a holiday.
+Track the number of days remaining until holidays with automatic yearly updates.
 
 ## Overview
 
-A holiday countdown sensor shows how many days until a specified holiday.
+The Holiday Countdown calculation creates a sensor that displays the number of days until a specified date (usually a holiday). The countdown refreshes daily and automatically recalculates for the next occurrence of the holiday at the start of each year.
+
+Clockwork includes pre-configured US holidays, or you can define your own custom holidays for any date that's important to you—birthdays, anniversaries, special events, etc.
 
 ## Configuration
 
-1. Select "Holiday Countdown"
-2. Configure:
-   - **Calculation Name**: A friendly name
-   - **Holiday**: Select from presets or custom holidays
-   - **Day Offset**: Optional offset to adjust the countdown date
-   - **Icon**: Optional custom icon
+1. In Home Assistant, go to **Settings > Devices & Services > Clockwork**
+2. Select **Configure**
+3. Choose **Add Calculation** > **Holiday Countdown**
+4. Configure:
+   - **Calculation Name**: A friendly name (e.g., "Days Until Christmas")
+   - **Holiday**: Choose from preset US holidays or custom holidays you've defined
+   - **Day Offset**: (Optional) Offset the countdown by a number of days
+   - **Icon**: (Optional) Custom icon for the sensor
 
-## Preset Holidays
+## Preset US Holidays
 
-Pre-configured US holidays:
-- New Year's Day
-- MLK Jr. Day
-- Presidents' Day
-- Memorial Day
-- Juneteenth
-- Independence Day
-- Labor Day
-- Columbus Day
-- Veterans Day
-- Thanksgiving
-- Christmas
+Clockwork includes these pre-configured holidays:
+- **New Year's Day** (January 1)
+- **MLK Jr. Day** (3rd Monday in January)
+- **Presidents' Day** (3rd Monday in February)
+- **Memorial Day** (Last Monday in May)
+- **Juneteenth** (June 19)
+- **Independence Day** (July 4)
+- **Labor Day** (1st Monday in September)
+- **Columbus Day** (2nd Monday in October)
+- **Veterans Day** (November 11)
+- **Thanksgiving** (4th Thursday in November)
+- **Christmas** (December 25)
 
 ## Custom Holidays
 
-Define your own holidays for countdowns. See [Custom Holidays](Custom-Holidays) for details.
+You can define your own holidays for any important date. Custom holidays don't reset yearly—they stay the same date every year, making them perfect for birthdays and anniversaries.
+
+**To create a custom holiday:**
+1. Go to **Settings > Devices & Services > Clockwork**
+2. Select **Configure**
+3. Choose **Add Custom Holiday**
+4. Define the date:
+   - **Fixed Date**: Same date every year (e.g., your birthday)
+   - **Nth Weekday**: Specific weekday in a month (e.g., 2nd Monday in September for Labor Day)
+   - **Last Weekday**: Last occurrence of a weekday in a month (e.g., last Thursday in November)
+
+See [Custom Holidays](Custom-Holidays) for detailed examples.
 
 ## Examples
 
-### 1. Christmas Countdown
+### Example 1: Christmas Countdown
+Create a sensor showing days until Christmas:
+
 ```json
 {
   "type": "holiday",
@@ -45,7 +62,11 @@ Define your own holidays for countdowns. See [Custom Holidays](Custom-Holidays) 
 }
 ```
 
-### 2. Birthday Countdown
+This sensor will be available as `sensor.days_until_christmas` with the current day count.
+
+### Example 2: Birthday Countdown
+First, create a custom holiday for your birthday in the **Add Custom Holiday** menu. Then create the countdown:
+
 ```json
 {
   "type": "holiday",
@@ -54,54 +75,127 @@ Define your own holidays for countdowns. See [Custom Holidays](Custom-Holidays) 
 }
 ```
 
-First create "My Birthday" in Custom Holidays section.
+This shows how many days until your special day all year round.
 
-### 3. Adjusted Countdown
+### Example 3: Adjusted Countdown (Early Prep)
+Count down to a date *before* the actual holiday for preparation:
+
 ```json
 {
   "type": "holiday",
-  "name": "Days to Thanksgiving Prep",
-  "holiday": "thanksgiving",
-  "offset": "-7"
+  "name": "Days to Holiday Prep",
+  "holiday": "christmas",
+  "offset": -7
 }
 ```
 
-Offset of -7 means countdown reaches 0 seven days before Thanksgiving.
+With `offset: -7`, the countdown reaches 0 seven days before Christmas, perfect for starting decorations or planning.
+
+### Example 4: Post-Holiday Countdown
+Count days *after* a holiday has passed:
+
+```json
+{
+  "type": "holiday",
+  "name": "Days Since Thanksgiving",
+  "holiday": "thanksgiving",
+  "offset": 1
+}
+```
+
+This example counts up after Thanksgiving (showing positive numbers after the date passes).
 
 ## Automation Examples
 
+### Reminder When Holiday is Approaching
+
 ```yaml
 automation:
-  - alias: "Send holiday reminder"
+  - alias: "Holiday reminder - 1 week out"
     trigger:
       platform: numeric_state
       entity_id: sensor.days_until_christmas
-      above: 0
-      below: 24
-      value_template: "{{ value }}"
+      below: 8
+      above: 6
     action:
-      service: notify.mobile_app
+      service: notify.mobile_app_phone
       data:
+        title: "Holiday Coming Up!"
         message: "Only {{ states('sensor.days_until_christmas') }} days until Christmas!"
+```
 
-  - alias: "Holiday is tomorrow"
+### Birthday Notification
+
+```yaml
+automation:
+  - alias: "Birthday is today"
     trigger:
       platform: numeric_state
-      entity_id: sensor.days_until_birthday
+      entity_id: sensor.days_until_my_birthday
       below: 1
     action:
       service: persistent_notification.create
       data:
-        message: "Tomorrow is the holiday!"
+        title: "🎂 Happy Birthday!"
+        message: "It's your special day today!"
 ```
 
-## Display in UI
+### Holiday Preparation Reminder
 
-Create a nice display in Lovelace:
+```yaml
+automation:
+  - alias: "Start holiday prep"
+    trigger:
+      platform: numeric_state
+      entity_id: sensor.days_to_holiday_prep
+      below: 1
+    action:
+      service: notify.mobile_app_phone
+      data:
+        message: "Time to start decorating!"
+```
+
+## UI Display Ideas
+
+### Simple Text Display
+
+```yaml
+type: entities
+entities:
+  - entity: sensor.days_until_christmas
+    name: Days Until Christmas
+```
+
+### Progress Bar
+
+```yaml
+type: custom:bar-card
+entities:
+  - entity: sensor.days_until_christmas
+    name: Days Until Christmas
+    color: '#2196F3'
+```
+
+### Festive Card
 
 ```yaml
 type: custom:banner-card
-image: /local/christmas.jpg
+image: /local/holiday.jpg
 title: |
-  Only {{ states('sensor.days_until_christmas') }} days!
+  🎄 {{ states('sensor.days_until_christmas') }} days until Christmas!
 ```
+
+## Tips & Tricks
+
+- **Multiple Holidays**: Create several holiday countdowns to track different dates throughout the year
+- **Negative Values**: Offsets can be negative (countdown to prep) or positive (count days since)
+- **Family Dates**: Add all family birthdays and anniversaries as custom holidays
+- **Special Events**: Track days until concerts, vacations, or other memorable events
+- **Automation Chains**: Use countdown sensors in automations to trigger seasonal decorations, menus, or notifications
+
+## Related Features
+
+- [Custom Holidays](Custom-Holidays.md) - Detailed guide for creating your own holidays
+- [Between Dates Check](Between-Dates-Check.md) - Check if current time is within a date range
+- [Season Detection](Season-Detection.md) - Detect current season for seasonal automations
+
