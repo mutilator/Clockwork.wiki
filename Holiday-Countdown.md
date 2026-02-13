@@ -36,6 +36,27 @@ Clockwork includes these pre-configured holidays:
 - **Thanksgiving** (4th Thursday in November)
 - **Christmas** (December 25)
 
+## Automatic Holiday Sensors
+
+The **Auto-create built-in holiday sensors** setting controls whether Clockwork automatically creates countdown sensors for all preset US holidays.
+
+### When Enabled (Default)
+- A countdown sensor is automatically created for each preset US holiday (e.g., `sensor.days_until_christmas`)
+- You can use these sensors immediately in automations without manually creating Holiday Countdown calculations
+- You can still create additional Holiday Countdown calculations if you want different names or offsets
+
+### When Disabled
+- No automatic sensors are created for preset holidays
+- You must create explicit Holiday Countdown calculations to use these holidays
+- You retain full control over which holidays you track
+- Only custom holidays you define will have their countdown sensors auto-created
+
+**To Change This Setting:**
+1. Go to **Settings > Devices & Services > Clockwork**
+2. Select **Configure** > **Settings**
+3. Toggle "Auto-create built-in holiday sensors"
+4. Save
+
 ## Custom Holidays
 
 You can define your own holidays for any important date. Custom holidays don't reset yearly—they stay the same date every year, making them perfect for birthdays and anniversaries.

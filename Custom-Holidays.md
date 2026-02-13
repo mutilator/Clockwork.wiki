@@ -1,10 +1,10 @@
 # Custom Holidays
 
-Define your own holidays for use in Holiday Countdown calculations.
+Define your own holidays for use in Holiday Countdown calculations. Custom holidays automatically create countdown sensors for every holiday you define.
 
 ## Overview
 
-Custom holidays allow you to create countdowns for birthdays, anniversaries, personal holidays, or any recurring date.
+Custom holidays allow you to create countdowns for birthdays, anniversaries, personal holidays, or any recurring date. Each custom holiday you create will automatically have a countdown sensor generated, making it easy to track important dates throughout the year.
 
 ## Configuration
 
@@ -167,3 +167,14 @@ automation:
 ![Delete Custom Holiday](img/DeleteCustomHoliday.png)
 
 **Note**: You can safely delete custom holidays; any Holiday Countdown calculations using them will need to be updated manually.
+
+## Automatic Sensors
+
+Every custom holiday you create automatically generates a countdown sensor with the format `sensor.days_until_{holiday_name}` (with spaces converted to underscores and special characters removed).
+
+**Example**: A custom holiday named "Mom's Birthday" will create a sensor `sensor.days_until_moms_birthday` that you can immediately use in automations.
+
+## Related Features
+
+- [Holiday Countdown](Holiday-Countdown.md) - Using holidays in countdown calculations
+- [Auto-create Holiday Sensors](Holiday-Countdown.md#automatic-holiday-sensors) - Configure automatic sensor creation for built-in holidays

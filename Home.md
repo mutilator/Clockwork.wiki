@@ -72,6 +72,7 @@ Clockwork creates different types of sensors depending on the calculation:
 - **Flexible Triggering**: Control which state changes trigger offset calculations
 - **Custom Holidays**: Define your own holidays for countdown calculations
 - **Timezone Aware**: Automatic timezone handling for datetime comparisons
+- **Auto-create Sensors**: Optional automatic creation of countdown sensors for all built-in US holidays (configurable)
 
 ## Common Use Cases
 
