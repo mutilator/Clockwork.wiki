@@ -2,6 +2,7 @@
 <img src="img/icon.png"
      alt="Clockwork icon"
      width="35%"
+     align="right"
      style="float: right; margin: 10px 0px 20px 20px;" />
 
 # Clockwork Integration Documentation
