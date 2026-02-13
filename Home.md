@@ -1,14 +1,6 @@
 
-<svg fill="none" viewBox="0 0 500 256" height="256" xmlns="http://www.w3.org/2000/svg">
-    <foreignObject width="100%" height="100%">
-        <div  xmlns="http://www.w3.org/1999/xhtml">
-            <div style="display: flex; align-items: center; gap: 20px;" >
-            <img src="img/icon.png" alt="Clockwork Logo" width="150">
-            <p style="font-size: 50px; font-weight: bold; color: #E88B27;">Clockwork Integration Guide</p>
-            </div>
-        </div>
-    </foreignObject>
-</svg>
+
+<img src="img/header.svg.png" alt="Clockwork Logo">
 
 ---
 
