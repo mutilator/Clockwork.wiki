@@ -15,19 +15,23 @@ A datetime offset sensor calculates a new datetime by adding or subtracting a ti
    - **Time Offset**: Duration to add (e.g., "1 hour") or subtract (e.g., "-30 minutes")
    - **Icon**: Optional custom icon
 
+![Add Datetime Offset](img/AddDateTimeOffset.png)
+
 ## Examples
 
-### 1. Set Alarm 30 Minutes Before Meeting
+### 1. Solar Peak Reminder - Get Ready for High Energy Usage
 ```json
 {
   "type": "datetime_offset",
-  "name": "Meeting Reminder Time",
-  "datetime_entity": "input_datetime.meeting_time",
-  "offset": "-30 minutes"
+  "name": "Solar Peak Reminder",
+  "datetime_entity": "sensor.estimated_solar_peak_time",
+  "offset": "-1 hour"
 }
 ```
 
-If meeting is at 2:00 PM, sensor shows 1:30 PM
+Create a sensor that triggers 1 hour before your estimated daily solar peak time, reminding you to get ready to use high-energy devices like washing machines, dishwashers, or electric vehicles when solar power is at its strongest.
+
+![Add Datetime Offset Solar Peak Reminder](img/AddDatetimeOffsetSolarPeakReminder.png)
 
 ### 2. Schedule Preparation Time
 ```json

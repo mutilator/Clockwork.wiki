@@ -15,6 +15,8 @@ Complement to "Between Dates Check" - the sensor is ON when current time is OUTS
    - **End Datetime Entity**: Entity with end datetime/time
    - **Icon**: Optional custom icon
 
+![Add Outside Dates](img/AddOutsideDates.png)
+
 ## Examples
 
 ### Outside Business Hours Alert

@@ -14,6 +14,8 @@ A month sensor is ON when the current date is in one of the selected months, OFF
    - **Months**: Comma-separated month numbers (1-12)
    - **Icon**: Optional custom icon
 
+![Add Month Detection](img/AddMonthDetection.png)
+
 ## Month Numbers
 
 - 1 = January, 2 = February, 3 = March
@@ -58,6 +60,8 @@ A month sensor is ON when the current date is in one of the selected months, OFF
   "months": "1,2,3,4"
 }
 ```
+
+![Add Month Detection Is Tax Season Example](img/AddMonthDetectionIsTaxSeasonExample.png)
 
 ## Automation Examples
 

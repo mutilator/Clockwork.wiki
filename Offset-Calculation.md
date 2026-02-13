@@ -22,6 +22,8 @@ An offset sensor becomes ON when an entity reaches a specified state and a certa
    - **Pulse Duration** (pulse mode only): How long the pulse stays ON
    - **Icon**: Optional custom icon
 
+![Add Offset](img/AddOffset.png)
+
 ## Behavior Modes
 
 Offset calculations support three different behavior modes:
@@ -125,6 +127,8 @@ Trigger an alert if the garage door stays open for more than 30 minutes:
   "trigger_on": "on"
 }
 ```
+
+![Add Offset Garage Door Left Open Example](img/AddOffsetGarageDoorLeftOpenExample.png)
 
 **Automation**:
 ```yaml

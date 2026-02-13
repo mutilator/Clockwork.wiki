@@ -19,6 +19,8 @@ Clockwork includes pre-configured US holidays, or you can define your own custom
    - **Day Offset**: (Optional) Offset the countdown by a number of days
    - **Icon**: (Optional) Custom icon for the sensor
 
+![Add Holiday Countdown](img/AddHolidayCountdown.png)
+
 ## Preset US Holidays
 
 Clockwork includes these pre-configured holidays:
@@ -51,18 +53,20 @@ See [Custom Holidays](Custom-Holidays) for detailed examples.
 
 ## Examples
 
-### Example 1: Christmas Countdown
-Create a sensor showing days until Christmas:
+### Example 1: New Year Countdown
+Create a sensor showing days until New Year:
 
 ```json
 {
   "type": "holiday",
-  "name": "Days Until Christmas",
-  "holiday": "christmas"
+  "name": "Days Until New Year",
+  "holiday": "new_years_day"
 }
 ```
 
-This sensor will be available as `sensor.days_until_christmas` with the current day count.
+This sensor will be available as `sensor.days_until_new_year` with the current day count.
+
+![Add Holiday Countdown New Year Example](img/AddHolidayCountdownNewYearExample.png)
 
 ### Example 2: Birthday Countdown
 First, create a custom holiday for your birthday in the **Add Custom Holiday** menu. Then create the countdown:

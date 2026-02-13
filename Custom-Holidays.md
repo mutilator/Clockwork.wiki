@@ -16,6 +16,8 @@ Custom holidays allow you to create countdowns for birthdays, anniversaries, per
    - **Additional fields based on type**
    - **Icon**: Optional custom icon
 
+![Add Custom Holiday](img/AddCustomHoliday.png)
+
 ## Holiday Types
 
 ### Type: "fixed"
@@ -153,11 +155,15 @@ automation:
 4. Update the values
 5. Save
 
+![Modify Custom Holiday](img/ModifyCustomHoliday.png)
+
 ### Delete a Custom Holiday
 
 1. Go to Clockwork configuration
 2. Select "Delete Custom Holiday"
 3. Choose the holiday to delete
 4. Confirm deletion
+
+![Delete Custom Holiday](img/DeleteCustomHoliday.png)
 
 **Note**: You can safely delete custom holidays; any Holiday Countdown calculations using them will need to be updated manually.

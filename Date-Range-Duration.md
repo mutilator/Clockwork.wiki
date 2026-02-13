@@ -15,6 +15,8 @@ A date range duration sensor calculates the difference between two datetimes and
    - **End Datetime Entity**: End of the range
    - **Icon**: Optional custom icon
 
+![Add Date Range Duration](img/AddDateRangeDuration.png)
+
 ## Examples
 
 ### 1. Event Duration
@@ -29,15 +31,21 @@ A date range duration sensor calculates the difference between two datetimes and
 
 Result: Hours between meeting start and end
 
-### 2. Work Shift Duration
+### 2. Time to Next Solar Peak
+Calculate hours until the next estimated solar production peak:
+
 ```json
 {
   "type": "date_range",
-  "name": "Shift Hours",
-  "start_datetime_entity": "input_datetime.shift_start",
-  "end_datetime_entity": "input_datetime.shift_end"
+  "name": "Hours to Solar Peak",
+  "start_datetime_entity": "sensor.current_time",
+  "end_datetime_entity": "sensor.estimated_solar_peak_time"
 }
 ```
+
+This shows how many hours until your solar panels will produce maximum power, helping you time energy-intensive activities.
+
+![Add Date Range Duration Time To Next Peak Example](img/AddDateRangeDurationTimeToNextPeakExample.png)
 
 ## Automation Example
 

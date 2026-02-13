@@ -28,6 +28,35 @@ Welcome to the Clockwork integration for Home Assistant! This comprehensive guid
 
 Each calculation type has its own configuration options available through the UI. No YAML editing is required!
 
+## User Interface
+
+Clockwork provides an intuitive interface for managing all your calculations:
+
+### Main Menu
+The main configuration menu shows all available options:
+
+![Clockwork Main Menu](img/ClockworkFlowMainMenu.png)
+
+### Modifying Calculations
+Select existing calculations to edit their settings:
+
+![Modify Calculation Selection](img/ModifyCalculationSelection.png)
+
+### Deleting Calculations
+Remove calculations you no longer need:
+
+![Delete Calculation Selection](img/DeleteCalculationSelection.png)
+
+## What Sensors Does Clockwork Create?
+
+Clockwork creates different types of sensors depending on the calculation:
+
+- **Numeric Sensors**: Timespan, Date Range Duration, Holiday Countdown
+- **Binary Sensors**: Offset, Season, Month, Between Dates, Outside Dates
+- **Timestamp Sensors**: Datetime Offset
+
+![Example Sensors](img/ExampleSensors.png)
+
 ## Key Features
 
 - **No YAML Required**: All configuration through user-friendly UI

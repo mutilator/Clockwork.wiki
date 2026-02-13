@@ -15,6 +15,8 @@ A between dates sensor is ON when the current time lies between two datetime val
    - **End Datetime Entity**: Entity with end datetime/time
    - **Icon**: Optional custom icon
 
+![Add Between Dates](img/AddBetweenDates.png)
+
 ## How It Works
 
 The sensor compares the current time against the start and end values:

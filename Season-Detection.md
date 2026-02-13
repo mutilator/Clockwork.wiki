@@ -17,6 +17,8 @@ Uses **meteorological seasons**, which are based on temperature cycles and defin
    - **Hemisphere**: Choose northern or southern
    - **Icon**: Optional custom icon
 
+![Add Season Detection](img/AddSeasonDetection.png)
+
 ## Meteorological Seasons
 
 Dates vary based on selected hemisphere:

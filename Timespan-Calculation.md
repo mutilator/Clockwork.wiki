@@ -23,6 +23,8 @@ A timespan sensor tracks the duration since an entity changed to a particular st
    - **Update Interval**: How often to update the value (in seconds, minimum 1, default 60)
    - **Icon**: Optional custom icon
 
+![Add Timespan](img/AddTimespan.png)
+
 ### Example Configuration
 
 ```json
