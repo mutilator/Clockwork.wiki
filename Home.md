@@ -1,6 +1,6 @@
 
 
-<img src="img/header.svg.png" alt="Clockwork Logo">
+<img src="img/header.svg" alt="Clockwork Logo">
 
 ---
 
