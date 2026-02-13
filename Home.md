@@ -1,8 +1,10 @@
 
+<img src="img/icon.png"
+     alt="Clockwork icon"
+     width="35%"
+     style="float: right; margin: 10px 0px 20px 20px;" />
 
-<img src="img/header.svg" alt="Clockwork Logo">
-
----
+# Clockwork Integration Documentation
 
 Welcome to the Clockwork integration for Home Assistant! This comprehensive guide will walk you through all the features and calculations available.
 
