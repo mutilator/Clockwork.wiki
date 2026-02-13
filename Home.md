@@ -21,6 +21,7 @@ Welcome to the Clockwork integration for Home Assistant! This comprehensive guid
 8. [Between Dates Check](Between-Dates-Check)
 9. [Outside Dates Check](Outside-Dates-Check)
 10. [Custom Holidays](Custom-Holidays)
+11. [Scan Automations Service](Scan-Automations)
 
 ## Getting Started
 
