@@ -1,5 +1,7 @@
 # Clockwork Integration Guide
 
+![Clockwork Logo](img/icon.png)
+
 Welcome to the Clockwork integration for Home Assistant! This comprehensive guide will walk you through all the features and calculations available.
 
 ## Table of Contents
