@@ -97,6 +97,59 @@ logger:
 
 Then restart Home Assistant and check **Settings > System > Logs** for detailed output.
 
+## Last Triggered Condition: `clockwork.last_triggered`
+
+Compare how long it's been since an automation was last triggered.
+
+### Configuration
+
+### Using the Visual Editor
+
+1. Open **Settings > Automations & Scenes > Create Automation**
+2. Click **Create new automation**
+3. Add a **Trigger** (e.g., Time pattern, State change)
+4. Click **Add condition**
+5. Search for and select **"Clockwork Last Triggered"**
+6. Select the automation entity to monitor in the **Automation Entity** field (only automation.* entities are shown)
+7. Configure one of the comparison operators:
+   - **Above (seconds)**: Returns True if time since last trigger is **greater than** this value
+   - **Below (seconds)**: Returns True if time since last trigger is **less than** this value
+   - **Equal to (seconds)**: Returns True if time since last trigger **equals** this value
+8. Save the automation
+
+The visual editor generates YAML with an `options` section. This is the correct format and will look like:
+
+```yaml
+condition: clockwork.last_triggered
+options:
+  entity_id: automation.lights_evening
+  above: 3600
+```
+
+### Parameters
+
+**Condition Parameters:**
+- **entity_id** (required): The automation entity to monitor (must be `automation.*`)
+- **above**: Return `True` if seconds since last trigger is **greater than** this value
+- **below**: Return `True` if seconds since last trigger is **less than** this value
+- **equal_to**: Return `True` if seconds since last trigger **equals** this value
+
+At least one comparison operator (`above`, `below`, or `equal_to`) must be specified.
+
+**Standard Automation Fields:**
+- **alias** (optional): A friendly name for this condition (useful for organizing complex automations)
+- **enabled** (optional): Whether this condition is enabled (`true` or `false`)
+
+### Example with Alias
+
+```yaml
+condition: clockwork.last_triggered
+options:
+  entity_id: automation.security_system
+  below: 300
+alias: Security system triggered in last 5 minutes
+```
+
 ## Examples
 
 #### Example 1: Trigger if motion hasn't been detected for 5 minutes
@@ -148,6 +201,57 @@ Then restart Home Assistant and check **Settings > System > Logs** for detailed 
         equal_to: 120  # Exactly 2 minutes
   action:
     - service: script.my_action
+```
+
+#### Example 4: Automation hasn't run recently
+
+```yaml
+- alias: "Re-run automation if it hasn't triggered recently"
+  trigger:
+    platform: time_pattern
+    hours: "/1"  # Check every hour
+  condition:
+    - condition: clockwork.last_triggered
+      options:
+        entity_id: automation.daily_backup
+        above: 86400  # 24 hours = 86400 seconds
+  action:
+    - service: automation.trigger
+      entity_id: automation.daily_backup
+```
+
+#### Example 5: Conditional action if automation triggered recently
+
+```yaml
+- alias: "Send notification if security system triggered recently"
+  trigger:
+    platform: time
+    at: "08:00:00"
+  condition:
+    - condition: clockwork.last_triggered
+      options:
+        entity_id: automation.security_alert
+        below: 3600  # Triggered in the last hour
+  action:
+    - service: notify.mobile_app
+      data:
+        message: "Security system was triggered recently"
+```
+
+#### Example 6: Check exact trigger timing
+
+```yaml
+- alias: "Specific trigger timing check"
+  trigger:
+    platform: state
+    entity_id: sensor.system_status
+  condition:
+    - condition: clockwork.last_triggered
+      options:
+        entity_id: automation.system_monitor
+        equal_to: 300  # Exactly 5 minutes ago
+  action:
+    - service: script.precise_timing_action
 ```
 
 ## Comparison with Alternative Approaches
