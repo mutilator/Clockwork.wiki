@@ -21,7 +21,8 @@ Welcome to the Clockwork integration for Home Assistant! This comprehensive guid
 8. [Between Dates Check](Between-Dates-Check)
 9. [Outside Dates Check](Outside-Dates-Check)
 10. [Custom Holidays](Custom-Holidays)
-11. [Scan Automations Service](Scan-Automations)
+11. [Custom Automation Conditions](Custom-Automation-Conditions)
+12. [Scan Automations Service](Scan-Automations)
 
 ## Getting Started
 
@@ -65,6 +66,14 @@ Clockwork creates different types of sensors depending on the calculation:
 
 ![Example Sensors](img/ExampleSensors.png)
 
+## Custom Automation Conditions
+
+In addition to creating sensors, Clockwork also provides custom automation conditions that allow you to use time-based logic directly in your automations:
+
+- **[Timespan Condition](Custom-Automation-Conditions)**: Check how long since an entity last changed state without needing a separate sensor
+- Conditions can be combined with triggers to create powerful automations
+- Available in both visual editor and YAML automations
+
 ## Key Features
 
 - **No YAML Required**: All configuration through user-friendly UI
@@ -81,6 +90,7 @@ Clockwork creates different types of sensors depending on the calculation:
 - **Business Hours**: Use between dates to check if current time is within business hours
 - **Seasonal Logic**: Use season detection for seasonal automations
 - **Countdown**: Use holiday countdown to create countdown automations
+- **Duration-Based Conditions**: Use timespan condition in automations to check duration without creating a sensor
 
 ---
 
