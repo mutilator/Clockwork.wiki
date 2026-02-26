@@ -23,6 +23,7 @@ Welcome to the Clockwork integration for Home Assistant! This comprehensive guid
 10. [Custom Holidays](Custom-Holidays)
 11. [Custom Automation Conditions](Custom-Automation-Conditions)
 12. [Scan Automations Service](Scan-Automations)
+13. [Calendar Services](Calendar-Services)
 
 ## Getting Started
 
@@ -82,6 +83,7 @@ In addition to creating sensors, Clockwork also provides custom automation condi
 - **Custom Holidays**: Define your own holidays for countdown calculations
 - **Timezone Aware**: Automatic timezone handling for datetime comparisons
 - **Auto-create Sensors**: Optional automatic creation of countdown sensors for all built-in US holidays (configurable)
+- **Calendar Services**: Manage calendar events programmatically through services
 
 ## Common Use Cases
 
@@ -91,6 +93,7 @@ In addition to creating sensors, Clockwork also provides custom automation condi
 - **Seasonal Logic**: Use season detection for seasonal automations
 - **Countdown**: Use holiday countdown to create countdown automations
 - **Duration-Based Conditions**: Use timespan condition in automations to check duration without creating a sensor
+- **Calendar Management**: Use calendar services to query, update, or delete events based on automation triggers
 
 ---
 
