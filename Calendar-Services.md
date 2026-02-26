@@ -53,6 +53,11 @@ Update an existing event in the calendar.
   - `THIS`: Update only this instance
   - `THIS_AND_FUTURE`: Update this and all future instances
 
+**Important Notes:**
+- You only need to provide the fields you want to change. Other event details (like start/end times) are automatically preserved from the existing event.
+- The service automatically fetches the existing event and merges your updates with it.
+- If an event is not found, an error is raised.
+
 **Example - Update Event Title and Description:**
 ```yaml
 service: clockwork.update_event
@@ -74,6 +79,16 @@ data:
   event:
     start: "2024-02-26 14:00:00"
     end: "2024-02-26 15:00:00"
+```
+
+**Example - Update Just the Summary (Other Fields Preserved):**
+```yaml
+service: clockwork.update_event
+data:
+  calendar_id: calendar.my_calendar
+  event_id: "event_uid_12345"
+  event:
+    summary: "New Meeting Title"
 ```
 
 **Example - Update Recurring Event Instance:**
