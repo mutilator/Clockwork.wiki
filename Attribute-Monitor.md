@@ -19,7 +19,7 @@ An attribute monitor sensor displays the current value of a specified entity att
    - **Attribute Name**: The name of the attribute (e.g., "current_temperature", "battery")
    - **Icon**: Optional custom icon
 
-![Add Attribute Monitor](img/AddAttributeSensor.png.png)
+![Add Attribute Monitor](img/AddAttributeSensor.png)
 
 ### Example Configuration
 
