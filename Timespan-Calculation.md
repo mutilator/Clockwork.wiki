@@ -17,9 +17,10 @@ A timespan sensor tracks the duration since an entity changed to a particular st
    - **Calculation Name**: A friendly name for your sensor (e.g., "Door Open Duration")
    - **Entity to Monitor**: The entity to watch for state changes
    - **Track State**: Which state change to track
-     - `on`: Track time since entity turned ON
-     - `off`: Track time since entity turned OFF
-     - `both`: Track time for any state change
+     - `any`: Track time for any state change (regardless of specific state)
+     - `on` or `off`: Track time since entity turned ON or OFF
+     - Common states: `cooling`, `heating`, `idle`, `active`, `armed`, `disarmed`, `unavailable`
+     - Custom value: Enter any other state value (e.g., `standby`, `charging`)
    - **Update Interval**: How often to update the value (in seconds, minimum 1, default 60)
    - **Icon**: Optional custom icon
 
@@ -40,20 +41,33 @@ A timespan sensor tracks the duration since an entity changed to a particular st
 
 ## Understanding Track State
 
-### Track State: "on"
-Measures duration **since the entity turned ON**.
+### Track State: "on" / "off"
+Measures duration **since the entity changed to a specific state**.
 
-**Example**: If a door sensor is currently open, the timespan shows how long the door has been open.
+- **"on"**: Shows how long the entity has been in the ON state
+- **"off"**: Shows how long the entity has been in the OFF state
 
-### Track State: "off"
-Measures duration **since the entity turned OFF**.
+**Example**: If a door sensor is currently open, using `track_state: "on"` shows how long the door has been open.
 
-**Example**: If a door sensor is currently closed, the timespan shows how long the door has been closed.
+### Track State: "any"
+Measures duration **since the last state change** (regardless of which state it changed to).
 
-### Track State: "both"
-Measures duration **since the last state change** (whether to ON or OFF).
+**Example**: Shows time elapsed since the door's state last changed, whether it went from open to closed or vice versa.
 
-**Example**: Shows time elapsed since the door's state last changed, regardless of direction.
+### Track State: Custom States
+For devices with specialized states, enter the exact state value you want to track.
+
+**Common states**:
+- `cooling` - HVAC in cooling mode
+- `heating` - HVAC in heating mode
+- `idle` - Device in idle mode
+- `active` - Device actively running
+- `armed` - Security system armed
+- `disarmed` - Security system disarmed
+- `unavailable` - Entity unavailable
+- `<custom>` - Any other state value your entity has
+
+**Example**: For a thermostat, use `track_state: "cooling"` to measure how long the AC has been running.
 
 ## Use Cases
 
@@ -89,6 +103,28 @@ Turn lights off if there's been no motion for more than 5 minutes.
 }
 ```
 Alert if a device has been offline for more than 1 hour.
+
+### 4. HVAC Cooling Duration (Custom State)
+```json
+{
+  "name": "AC Running Time",
+  "entity_id": "climate.home_thermostat",
+  "track_state": "cooling",
+  "update_interval": 30
+}
+```
+Track how long the AC has been running. Create automations to alert on excessive cooling duration or optimize HVAC cycles.
+
+### 5. Thermostat State Changes (Any State)
+```json
+{
+  "name": "Last Thermostat Change",
+  "entity_id": "climate.living_room",
+  "track_state": "any",
+  "update_interval": 60
+}
+```
+Measure time since the thermostat's state was last changed, useful for debugging or monitoring system activity.
 
 ## State Format
 
@@ -133,7 +169,7 @@ The **Update Interval** determines how frequently the state is recalculated:
 
 ### Values seem wrong
 - Ensure the Update Interval is set appropriately
-- Check that you're tracking the correct state (on/off/both)
+- Check that you're tracking the correct state (`any`, `on`, `off`, or a custom state value)
 - Restart Home Assistant if values seem stuck
 
 ---
